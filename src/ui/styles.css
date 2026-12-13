@@ -1,15 +1,29 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0d1322);
-  --ink: light-dark(#121826, #e8edf7);
-  --muted: light-dark(#566074, #9ba7bd);
-  --blue: light-dark(#1f4fd8, #2c5bea);
-  --blue-deep: light-dark(#163da8, #1a3a99);
-  --soft: light-dark(#e9efff, #17223f);
-  --line: light-dark(#d9e0ee, #26324f);
-  --accent: light-dark(#e2412b, #ff6a52);
-  --ok: light-dark(#0b7a4b, #45c288);
+  /* Plain light colours for browsers without light-dark(); the check below replaces them. */
+  --bg: #ffffff;
+  --ink: #121826;
+  --muted: #566074;
+  --blue: #1f4fd8;
+  --blue-deep: #163da8;
+  --soft: #e9efff;
+  --line: #d9e0ee;
+  --accent: #e2412b;
+  --ok: #0b7a4b;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#ffffff, #0d1322);
+    --ink: light-dark(#121826, #e8edf7);
+    --muted: light-dark(#566074, #9ba7bd);
+    --blue: light-dark(#1f4fd8, #2c5bea);
+    --blue-deep: light-dark(#163da8, #1a3a99);
+    --soft: light-dark(#e9efff, #17223f);
+    --line: light-dark(#d9e0ee, #26324f);
+    --accent: light-dark(#e2412b, #ff6a52);
+    --ok: light-dark(#0b7a4b, #45c288);
+  }
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
