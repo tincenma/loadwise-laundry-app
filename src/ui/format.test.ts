@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { garment } from '../core/test-helpers';
-import { careSummary, itemsWord, parseNum } from './format';
+import { careSummary, itemsWord, loadsWord, parseNum } from './format';
 
 describe('careSummary', () => {
   it('describes an ordinary item by temperature and weight', () => {
@@ -34,6 +34,18 @@ describe('itemsWord', () => {
     [25, 'вещей'],
   ])('%i → %s', (n, word) => {
     expect(itemsWord(n)).toBe(word);
+  });
+});
+
+describe('loadsWord', () => {
+  it.each([
+    [1, 'партия'],
+    [3, 'партии'],
+    [5, 'партий'],
+    [11, 'партий'],
+    [21, 'партия'],
+  ])('%i → %s', (n, word) => {
+    expect(loadsWord(n)).toBe(word);
   });
 });
 

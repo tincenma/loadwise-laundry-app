@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadState, saveState, type AppState } from '../state/store';
 import { MachineScreen } from './MachineScreen';
+import { WashScreen } from './WashScreen';
 import { WardrobeScreen } from './WardrobeScreen';
 import './styles.css';
 
@@ -61,7 +62,7 @@ export function App() {
       )}
 
       <main>
-        {tab === 'wash' && <section className="screen"><p className="muted">Скоро здесь будут партии.</p></section>}
+        {tab === 'wash' && <WashScreen state={state} setState={setState} />}
         {tab === 'wardrobe' && <WardrobeScreen state={state} setState={setState} />}
         {tab === 'machine' && <MachineScreen state={state} setState={setState} />}
       </main>
