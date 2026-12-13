@@ -89,6 +89,40 @@ describe('backup', () => {
   it('rejects a file that is not JSON', () => {
     expect(() => importState('not json')).toThrow('Неверный файл резервной копии');
   });
+
+  // A backup the screens cannot draw would be saved and then blank the app on every start.
+  it.each([
+    ['an unknown category', { category: 'hat' }],
+    ['a weight that is not a positive number', { weightKg: 0 }],
+    ['a missing care level', { care: undefined }],
+    ['a max temperature that is text', { maxTemp: '40' }],
+    ['an unknown status', { status: 'lost' }],
+  ])('rejects a garment with %s', (_, broken) => {
+    const json = JSON.stringify(stateWith({ ...garment(), ...broken } as never));
+    expect(() => importState(json)).toThrow('Неверный файл резервной копии');
+  });
+
+  it.each([
+    ['no temperature list', { temps: undefined }],
+    ['a max load of zero', { maxLoadKg: 0 }],
+    ['an unknown care level', { care: 'boil' }],
+  ])('rejects a program with %s', (_, broken) => {
+    const machine = { ...DEFAULT_MACHINE, programs: [{ ...DEFAULT_MACHINE.programs[0], ...broken }] };
+    const json = JSON.stringify({ version: 1, machine, garments: [] });
+    expect(() => importState(json)).toThrow('Неверный файл резервной копии');
+  });
+
+  it('rejects a machine with an unknown dryer type', () => {
+    const json = JSON.stringify({ version: 1, machine: { ...DEFAULT_MACHINE, dryer: 'sun' }, garments: [] });
+    expect(() => importState(json)).toThrow('Неверный файл резервной копии');
+  });
+});
+
+describe('loadState with a damaged garment', () => {
+  it('starts with defaults instead of a state the screens cannot draw', () => {
+    const raw = JSON.stringify(stateWith({ ...garment(), category: 'hat' } as never));
+    expect(loadState({ getItem: () => raw })).toEqual(defaults);
+  });
 });
 
 describe('garment status', () => {
